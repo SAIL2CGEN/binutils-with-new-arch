@@ -66,6 +66,7 @@ case ${cpu} in
   ia64)			cpu_type=ia64 ;;
   ip2k)			cpu_type=ip2k endian=big ;;
   iq2000)		cpu_type=iq2000 endian=big ;;
+  lfxtest)	cpu_type=lfxtest ;;
   lm32)			cpu_type=lm32 ;;
   loongarch32)		cpu_type=loongarch arch=loongarch32;;
   loongarch64)		cpu_type=loongarch arch=loongarch64;;
@@ -279,6 +280,7 @@ case ${generic_target} in
 
   iq2000-*-elf)				fmt=elf ;;
 
+  lfxtest-*-*)				fmt=elf ;;
   lm32-*-*)				fmt=elf ;;
 
   loongarch*)				fmt=elf ;;

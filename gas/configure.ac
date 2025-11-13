@@ -451,7 +451,7 @@ changequote([,])dnl
 	fi
         using_cgen=yes
         ;;
-      epiphany | fr30 | ip2k | iq2000 | lm32 | m32r | or1k)
+      epiphany | fr30 | ip2k | iq2000| lfxtest | lm32 | m32r | or1k)
 	using_cgen=yes
 	;;
 

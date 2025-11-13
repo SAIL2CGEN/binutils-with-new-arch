@@ -121,6 +121,7 @@
 #include "elf/i960.h"
 #include "elf/ia64.h"
 #include "elf/ip2k.h"
+#include "elf/lfxtest.h"
 #include "elf/lm32.h"
 #include "elf/iq2000.h"
 #include "elf/m32c.h"
@@ -1082,6 +1083,7 @@ guess_is_rela (unsigned int e_machine)
     case EM_IP2K_OLD:
     case EM_IQ2000:
     case EM_LATTICEMICO32:
+    case EM_LFXTEST:
     case EM_M32C_OLD:
     case EM_M32C:
     case EM_M32R:
@@ -1830,6 +1832,10 @@ dump_relocations (Filedata *filedata,
 
 	case EM_LATTICEMICO32:
 	  rtype = elf_lm32_reloc_type (type);
+	  break;
+
+	case EM_LFXTEST:
+	  rtype = elf_lfxtest_reloc_type (type);
 	  break;
 
 	case EM_M32C_OLD:
@@ -2880,6 +2886,7 @@ get_machine_name (unsigned e_machine)
     case EM_DSP24:		return "New Japan Radio (NJR) 24-bit DSP Processor";
     case EM_VIDEOCORE3:		return "Broadcom VideoCore III processor";
     case EM_LATTICEMICO32:	return "Lattice Mico32";
+    case EM_LFXTEST:	return "LFXTEST";
     case EM_SE_C17:		return "Seiko Epson C17 family";
       /* 140 */
     case EM_TI_C6000:		return "Texas Instruments TMS320C6000 DSP family";
@@ -14371,6 +14378,8 @@ is_32bit_abs_reloc (Filedata * filedata, unsigned int reloc_type)
       return reloc_type == 2; /* R_IQ2000_32.  */
     case EM_LATTICEMICO32:
       return reloc_type == 3; /* R_LM32_32.  */
+	case EM_LFXTEST:
+      return reloc_type == 3; /* R_LFXTEST_32.  */  
     case EM_LOONGARCH:
       return reloc_type == 1; /* R_LARCH_32. */
     case EM_M32C_OLD:

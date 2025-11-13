@@ -468,6 +468,11 @@ iq2000-*-elf)		targ_emul=elf32iq2000
 			targ_extra_emuls="elf32iq10"
 			targ_extra_ofiles=ldelfgen.o
 			;;
+lfxtest-*-*linux*)		targ_emul=elf32lfxtestfd
+			;;
+lfxtest-*-*)		targ_emul=elf32lfxtest
+			targ_extra_emuls="elf32lfxtestfd"
+			;;
 lm32-*-*linux*)		targ_emul=elf32lm32fd
 			;;
 lm32-*-*)		targ_emul=elf32lm32

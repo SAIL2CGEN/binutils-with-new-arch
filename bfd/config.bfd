@@ -797,6 +797,16 @@ case "${targ}" in
     targ_defvec=iq2000_elf32_vec
     ;;
 
+  lfxtest-*-elf | lfxtest-*-rtems*)
+    targ_defvec=lfxtest_elf32_vec
+    targ_selvecs=lfxtest_elf32_fdpic_vec
+    ;;
+
+  lfxtest-*-*linux*)
+    targ_defvec=lfxtest_elf32_fdpic_vec
+    targ_selvecs=lfxtest_elf32_vec
+    ;;
+
   lm32-*-elf | lm32-*-rtems*)
     targ_defvec=lm32_elf32_vec
     targ_selvecs=lm32_elf32_fdpic_vec

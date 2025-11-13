@@ -121,6 +121,7 @@ ALL_MACHINES = \
 	cpu-ia64.lo \
 	cpu-ip2k.lo \
 	cpu-iq2000.lo \
+	cpu-lfxtest.lo \
 	cpu-lm32.lo \
 	cpu-loongarch.lo \
 	cpu-m10200.lo \
@@ -204,6 +205,7 @@ ALL_MACHINES_CFILES = \
 	cpu-ia64.c \
 	cpu-ip2k.c \
 	cpu-iq2000.c \
+	cpu-lfxtest.c \
 	cpu-lm32.c \
 	cpu-loongarch.c \
 	cpu-m10200.c \
@@ -317,6 +319,7 @@ BFD32_BACKENDS = \
 	elfxx-x86.lo \
 	elf32-ip2k.lo \
 	elf32-iq2000.lo \
+	elf32-lfxtest.lo \
 	elf32-lm32.lo \
 	elf32-m32c.lo \
 	elf32-m32r.lo \
@@ -452,6 +455,7 @@ BFD32_BACKENDS_CFILES = \
 	elfxx-x86.c \
 	elf32-ip2k.c \
 	elf32-iq2000.c \
+	elf32-lfxtest.c \
 	elf32-lm32.c \
 	elf32-m32c.c \
 	elf32-m32r.c \

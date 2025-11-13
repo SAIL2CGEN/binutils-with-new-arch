@@ -69,6 +69,8 @@ HFILES = \
 	ia64-opc.h \
 	ip2k-desc.h ip2k-opc.h \
 	iq2000-desc.h iq2000-opc.h \
+	lfxtest-desc.h \
+	lfxtest-opc.h \
 	lm32-desc.h \
 	lm32-opc.h \
 	m32c-desc.h m32c-opc.h \
@@ -170,6 +172,12 @@ TARGET32_LIBOPCODES_CFILES = \
 	iq2000-dis.c \
 	iq2000-ibld.c \
 	iq2000-opc.c \
+	lfxtest-asm.c \
+	lfxtest-desc.c \
+	lfxtest-dis.c \
+	lfxtest-ibld.c \
+	lfxtest-opc.c \
+	lfxtest-opinst.c \
 	lm32-asm.c \
 	lm32-desc.c \
 	lm32-dis.c \
@@ -331,7 +339,7 @@ po/POTFILES.in: @MAINT@ Makefile
 	  && mv tmp $(srcdir)/po/POTFILES.in
 
 CLEANFILES = \
-	stamp-epiphany stamp-fr30 stamp-frv stamp-ip2k stamp-iq2000 stamp-lm32 \
+	stamp-epiphany stamp-fr30 stamp-frv stamp-ip2k stamp-iq2000 stamp-lfxtest stamp-lm32 \
 	stamp-m32c stamp-m32r stamp-mep stamp-mt stamp-or1k stamp-xstormy16 \
 	libopcodes.a stamp-lib
 
@@ -349,7 +357,7 @@ CGENDEPS = \
 	$(CGENDIR)/opc-opinst.scm \
 	cgen-asm.in cgen-dis.in cgen-ibld.in
 
-CGEN_CPUS = cris epiphany fr30 frv ip2k iq2000 lm32 m32c m32r mep mt or1k xstormy16
+CGEN_CPUS = cris epiphany fr30 frv ip2k iq2000 lfxtest lm32 m32c m32r mep mt or1k xstormy16
 
 if CGEN_MAINT
 BPF_DEPS = stamp-bpf
@@ -359,6 +367,7 @@ FR30_DEPS = stamp-fr30
 FRV_DEPS = stamp-frv
 IP2K_DEPS = stamp-ip2k
 IQ2000_DEPS = stamp-iq2000
+LFXTEST_DEPS = stamp-lfxtest
 LM32_DEPS = stamp-lm32
 M32C_DEPS = stamp-m32c
 M32R_DEPS = stamp-m32r
@@ -374,6 +383,7 @@ FR30_DEPS =
 FRV_DEPS =
 IP2K_DEPS =
 IQ2000_DEPS =
+LFXTEST_DEPS =
 LM32_DEPS =
 M32C_DEPS =
 M32R_DEPS =
@@ -454,6 +464,14 @@ stamp-iq2000: $(CGENDEPS) $(CPUDIR)/iq2000.cpu \
 	$(MAKE) run-cgen arch=iq2000 prefix=iq2000 options= \
 		archfile=$(CPUDIR)/iq2000.cpu \
 		opcfile=$(CPUDIR)/iq2000.opc extrafiles=
+
+$(srcdir)lfxtest-desc.h $(srcdir)/lfxtest-desc.c $(srcdir)/lfxtest-opc.h $(srcdir)/lfxtest-opc.c $(srcdir)/lfxtest-ibld.c $(srcdir)/lfxtest-opinst.c $(srcdir)/lfxtest-asm.c $(srcdir)/lfxtest-dis.c: $(LFXTEST_DEPS)
+	@true
+stamp-lfxtest: $(CGENDEPS) $(CPUDIR)/lfxtest.cpu $(CPUDIR)/lfxtest.opc
+	$(MAKE) run-cgen arch=lfxtest prefix=lfxtest options=opinst \
+		archfile=$(CPUDIR)/lfxtest.cpu \
+		opcfile=$(CPUDIR)/lfxtest.opc \
+		extrafiles=opinst
 
 $(srcdir)lm32-desc.h $(srcdir)/lm32-desc.c $(srcdir)/lm32-opc.h $(srcdir)/lm32-opc.c $(srcdir)/lm32-ibld.c $(srcdir)/lm32-opinst.c $(srcdir)/lm32-asm.c $(srcdir)/lm32-dis.c: $(LM32_DEPS)
 	@true
